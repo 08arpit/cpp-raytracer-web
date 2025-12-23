@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>C++ Ray Tracer • WebAssembly</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="shell">
+    <div id="left-column">
+        <div id="scene-buttons">
+            <button class="scene-btn scene-btn-active" data-scene="0">Classic</button>
+            <button class="scene-btn" data-scene="1">Towers</button>
+            <button class="scene-btn" data-scene="2">Studio</button>
+        </div>
+
+        <div id="canvas-frame">
+            <canvas id="canvas" width="640" height="360"></canvas>
+        </div>
+    </div>
+
+    <div id="sidebar">
+      <div id="panel">
+        <div>
+          <div id="title">C++ Ray Tracer</div>
+          <div id="subtitle">WebAssembly • adaptive 640×360</div>
+        </div>
+
+        <div id="controls">
+          <label class="control">
+            <span class="control-label">Yaw</span>
+            <input id="yaw" type="range" min="-3.14" max="3.14" step="0.01" value="0.8">
+          </label>
+          <label class="control">
+            <span class="control-label">Pitch</span>
+            <input id="pitch" type="range" min="-1.2" max="1.2" step="0.01" value="0.4">
+          </label>
+          <label class="control">
+            <span class="control-label">Radius</span>
+            <input id="radius" type="range" min="3.0" max="10.0" step="0.1" value="5.0">
+          </label>
+        </div>
+
+        <div id="hint">
+          Drag sliders to orbit the camera.
+          Use scene buttons to switch setups.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Ensure Module exists before raytracer.js -->
+  <script>
+    var Module = Module || {};
+  </script>
+  <script src="raytracer.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
